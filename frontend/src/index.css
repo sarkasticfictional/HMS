@@ -1,0 +1,596 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1e3a5f;
+  --color-secondary: #c59b49;
+  --color-bg: #faf9f6;
+  --color-text: #1f2937;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+}
+
+/* Theme utility classes */
+.bg-theme-primary {
+  background-color: var(--color-primary);
+}
+
+.text-theme-primary {
+  color: var(--color-primary);
+}
+
+.border-theme-primary {
+  border-color: var(--color-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--color-secondary);
+}
+
+.text-theme-secondary {
+  color: var(--color-secondary);
+}
+
+/* Refined Buttons with Tactile Lift & Soft Sheen */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.32s var(--ease-out-expo),
+    filter 0.25s var(--ease-smooth);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 72%
+  );
+  transform: translateX(-130%) skewX(-16deg);
+  transition: transform 0.65s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--color-primary) 55%, #0f172a);
+}
+
+.btn-primary:hover:not(:disabled)::after {
+  transform: translateX(130%) skewX(-16deg);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.35);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.32s var(--ease-out-expo),
+    filter 0.25s var(--ease-smooth);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-secondary) 60%, #0f172a);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Smooth Sliding Underline Navigation Link */
+.nav-link-animated {
+  position: relative;
+  transition: color 0.25s var(--ease-smooth);
+}
+
+.nav-link-animated::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-out-expo);
+}
+
+.nav-link-animated:hover::after,
+.nav-link-animated.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+/* ==================== KEYFRAMES ==================== */
+
+/* Editorial page entrance — soft vertical glide with subtle blur resolve */
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Hero text entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Subtle slow cinematic Ken Burns pan/zoom for hero banners */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scalePop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideDrawerLeft {
+  from {
+    opacity: 0.4;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes alertSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmerWave {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==================== ANIMATION UTILITIES ==================== */
+
+.animate-page-enter {
+  animation: pageReveal 0.52s var(--ease-out-expo) both;
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 0.38s var(--ease-out-expo) both;
+}
+
+.animate-fade-up {
+  animation: heroRise 0.68s var(--ease-out-expo) both;
+}
+
+.animate-scale-in {
+  animation: scalePop 0.44s var(--ease-spring) both;
+}
+
+.animate-modal-backdrop {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeInSoft 0.24s var(--ease-smooth) both;
+}
+
+.animate-modal-panel {
+  animation: scalePop 0.38s var(--ease-spring) both;
+}
+
+.animate-drawer-left {
+  animation: slideDrawerLeft 0.36s var(--ease-out-expo) both;
+}
+
+.animate-alert-in {
+  animation: alertSlideDown 0.36s var(--ease-out-expo) both;
+}
+
+.hero-ken-burns {
+  will-change: transform;
+  animation: heroKenBurns 22s ease-in-out infinite alternate;
+}
+
+/* Warm-stone shimmer skeleton loader */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f5f4f0 0%,
+    #ebe8e0 40%,
+    #f9f8f5 50%,
+    #ebe8e0 60%,
+    #f5f4f0 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerWave 1.6s ease-in-out infinite;
+}
+
+/* Scroll-Triggered Reveal System (paired with <Reveal />) */
+.reveal-base {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.72s var(--ease-out-expo),
+    transform 0.72s var(--ease-out-expo),
+    filter 0.72s var(--ease-out-expo);
+}
+
+.reveal-up {
+  transform: translateY(26px);
+  filter: blur(3px);
+}
+
+.reveal-scale {
+  transform: scale(0.95) translateY(14px);
+  filter: blur(2px);
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+  filter: blur(3px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+  filter: blur(3px);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Stagger timing helpers */
+.stagger-1 { animation-delay: 70ms; }
+.stagger-2 { animation-delay: 150ms; }
+.stagger-3 { animation-delay: 230ms; }
+.stagger-4 { animation-delay: 310ms; }
+.stagger-5 { animation-delay: 390ms; }
+.stagger-6 { animation-delay: 470ms; }
+
+/* Luxury Card & Image Hover Choreography */
+.card-hover {
+  transition:
+    transform 0.42s var(--ease-out-expo),
+    box-shadow 0.42s var(--ease-out-expo),
+    border-color 0.32s var(--ease-smooth);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--color-secondary) 45%, #d6d3d1);
+  box-shadow:
+    0 20px 36px -18px rgba(15, 23, 42, 0.2),
+    0 6px 14px -8px rgba(15, 23, 42, 0.08);
+}
+
+.img-zoom {
+  transition: transform 0.75s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.group:hover .img-zoom {
+  transform: scale(1.065);
+}
+
+/* ==================== DARK MODE THEME ==================== */
+html.dark {
+  color-scheme: dark;
+  --color-bg: #0b1120 !important;
+  --color-text: #e2e8f0 !important;
+}
+
+html.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+/* Elevated dark surfaces */
+html.dark .bg-white {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(17, 24, 39, 0.88) !important;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(17, 24, 39, 0.94) !important;
+}
+
+html.dark .bg-stone-50,
+html.dark .bg-stone-50\/50,
+html.dark .bg-stone-50\/40,
+html.dark .bg-stone-50\/60,
+html.dark .bg-stone-50\/70 {
+  background-color: #162033 !important;
+}
+
+html.dark .bg-stone-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .bg-stone-200 {
+  background-color: #273549 !important;
+}
+
+html.dark .hover\:bg-stone-50:hover,
+html.dark .hover\:bg-stone-50\/50:hover,
+html.dark .hover\:bg-stone-50\/60:hover,
+html.dark .hover\:bg-stone-50\/70:hover,
+html.dark .hover\:bg-stone-100:hover,
+html.dark .hover\:bg-white:hover {
+  background-color: #1f2b40 !important;
+}
+
+/* Crisp dark borders & dividers */
+html.dark .border-stone-100,
+html.dark .border-stone-200,
+html.dark .border-stone-200\/80,
+html.dark .border-stone-200\/90,
+html.dark .divide-stone-200 > :not(:last-child) {
+  border-color: #243044 !important;
+}
+
+html.dark .border-stone-300 {
+  border-color: #334155 !important;
+}
+
+/* Readable dark-mode typography */
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #8b9bb4 !important;
+}
+
+html.dark .text-slate-400 {
+  color: #64748b !important;
+}
+
+html.dark .text-stone-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .hover\:text-slate-900:hover {
+  color: #ffffff !important;
+}
+
+/* Keep hotel primary accent legible on dark backgrounds */
+html.dark .text-theme-primary {
+  color: color-mix(in srgb, var(--color-primary) 42%, #e2e8f0) !important;
+}
+
+html.dark .nav-link-animated::after {
+  background-color: var(--color-secondary);
+}
+
+/* Form controls in dark mode */
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark code {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+/* Tinted status badges & alerts in dark mode */
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+html.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+html.dark .text-red-600,
+html.dark .text-red-700 {
+  color: #fca5a5 !important;
+}
+html.dark .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #fcd34d !important;
+}
+
+html.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+html.dark .border-sky-200 {
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+html.dark .text-sky-700 {
+  color: #7dd3fc !important;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+}
+html.dark .border-purple-200 {
+  border-color: rgba(168, 85, 247, 0.35) !important;
+}
+html.dark .text-purple-700 {
+  color: #d8b4fe !important;
+}
+
+html.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+}
+html.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+html.dark .text-rose-700 {
+  color: #fda4af !important;
+}
+
+/* Dark shimmer skeleton & card shadow */
+html.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #111827 0%,
+    #1e293b 40%,
+    #263449 50%,
+    #1e293b 60%,
+    #111827 100%
+  );
+  background-size: 200% 100%;
+}
+
+html.dark .card-hover:hover {
+  border-color: color-mix(in srgb, var(--color-secondary) 55%, #334155) !important;
+  box-shadow:
+    0 22px 40px -18px rgba(0, 0, 0, 0.65),
+    0 8px 18px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .hero-ken-burns {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
