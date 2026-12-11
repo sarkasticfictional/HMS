@@ -33,7 +33,15 @@ function applyThemeVariables(settings) {
   root.style.setProperty('--color-secondary', settings.secondary_color || '#c59b49');
   root.style.setProperty('--color-bg', settings.background_color || '#faf9f6');
   root.style.setProperty('--color-text', settings.text_color || '#1f2937');
-  document.title = settings.website_title || settings.hotel_name || 'Hotel Management System';
+  try {
+    if (settings.logo && settings.logo.trim()) {
+      localStorage.setItem('hms_public_logo', settings.logo.trim());
+    } else {
+      localStorage.removeItem('hms_public_logo');
+    }
+  } catch {
+    // ignore storage restrictions
+  }
 }
 
 export function HotelProvider({ children }) {

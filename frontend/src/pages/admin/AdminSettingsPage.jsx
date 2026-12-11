@@ -13,6 +13,7 @@ import {
 import { api } from '../../services/api';
 import { useHotel } from '../../context/HotelContext';
 import AdminLayout from '../../components/AdminLayout';
+import { DEFAULT_PUBLIC_LOGO } from '../../components/BrandLogo';
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR', 'NPR', 'JPY', 'SGD', 'AED'];
 
@@ -84,6 +85,7 @@ export default function AdminSettingsPage() {
       setError(err.message || 'Logo upload failed');
     } finally {
       setUploadingLogo(false);
+      e.target.value = '';
     }
   };
 
@@ -178,29 +180,38 @@ export default function AdminSettingsPage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1">Hotel Logo</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Public Website Logo &amp; Browser Tab SVG
+              </label>
+              <p className="text-xs text-slate-500 mb-2.5">
+                Used as both the public website header/footer logo and the public browser tab icon (SVG, PNG, JPG, WEBP). Admin &amp; Staff portals keep their own icons.
+              </p>
               <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                {form.logo && (
-                  <img
-                    src={form.logo}
-                    alt="Hotel Logo Preview"
-                    className="w-12 h-12 rounded-lg object-cover border border-stone-200 bg-stone-50 shrink-0"
-                  />
-                )}
+                <img
+                  src={form.logo?.trim() || DEFAULT_PUBLIC_LOGO}
+                  alt="Public Website Logo Preview"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallbackApplied) {
+                      e.currentTarget.dataset.fallbackApplied = '1';
+                      e.currentTarget.src = DEFAULT_PUBLIC_LOGO;
+                    }
+                  }}
+                  className="w-12 h-12 rounded-lg object-contain p-1 border border-stone-200 bg-white shrink-0"
+                />
                 <input
                   type="text"
                   value={form.logo}
                   onChange={(e) => setForm((f) => ({ ...f, logo: e.target.value }))}
-                  placeholder="Upload logo or paste image URL (leave blank for default icon)"
+                  placeholder="Upload SVG/image or paste URL (leave blank for default hotel SVG)"
                   className="flex-1 w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm"
                 />
                 <div className="flex gap-2 shrink-0">
                   <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 text-sm font-medium text-slate-700 hover:bg-stone-50 cursor-pointer">
                     <Upload className="w-4 h-4" />
-                    {uploadingLogo ? 'Uploading...' : 'Upload'}
+                    {uploadingLogo ? 'Uploading...' : 'Upload SVG / Image'}
                     <input
                       type="file"
-                      accept="image/*"
+                      accept="image/*,.svg"
                       onChange={handleLogoUpload}
                       className="hidden"
                     />
@@ -211,10 +222,33 @@ export default function AdminSettingsPage() {
                       onClick={() => setForm((f) => ({ ...f, logo: '' }))}
                       className="px-3 py-2 rounded-lg border border-stone-300 text-xs font-medium text-slate-600 hover:bg-stone-50"
                     >
-                      Clear
+                      Reset Default
                     </button>
                   )}
                 </div>
+              </div>
+
+              {/* Synced Browser Tab + Navbar Logo Preview */}
+              <div className="mt-3 flex flex-wrap items-center gap-4 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-slate-600">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-t-md bg-white border border-stone-200 shadow-2xs">
+                  <img
+                    src={form.logo?.trim() || DEFAULT_PUBLIC_LOGO}
+                    alt="Tab Icon Preview"
+                    onError={(e) => {
+                      if (!e.currentTarget.dataset.fallbackApplied) {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = DEFAULT_PUBLIC_LOGO;
+                      }
+                    }}
+                    className="w-4 h-4 rounded-xs object-contain"
+                  />
+                  <span className="font-medium text-slate-800 max-w-44 truncate">
+                    {form.website_title || form.hotel_name || 'Grand Horizon Hotel'}
+                  </span>
+                </div>
+                <span className="text-slate-500">
+                  Synced preview: both the public browser tab icon and website logo update together on save.
+                </span>
               </div>
             </div>
 
@@ -306,11 +340,24 @@ export default function AdminSettingsPage() {
               Live Theme Preview
             </p>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-bold">{form.hotel_name || 'Your Hotel Name'}</h3>
-                <p className="text-sm opacity-80">
-                  Buttons, highlights, and page backgrounds update immediately after saving.
-                </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={form.logo?.trim() || DEFAULT_PUBLIC_LOGO}
+                  alt="Preview Logo"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallbackApplied) {
+                      e.currentTarget.dataset.fallbackApplied = '1';
+                      e.currentTarget.src = DEFAULT_PUBLIC_LOGO;
+                    }
+                  }}
+                  className="w-10 h-10 rounded-lg object-contain bg-white/95 p-0.5 border border-stone-200 shrink-0"
+                />
+                <div>
+                  <h3 className="text-lg font-bold">{form.hotel_name || 'Your Hotel Name'}</h3>
+                  <p className="text-sm opacity-80">
+                    Logo, tab icon, buttons, and page colors update immediately after saving.
+                  </p>
+                </div>
               </div>
               <div className="flex gap-2">
                 <span

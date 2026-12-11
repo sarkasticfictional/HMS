@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
 import PDFDocument from 'pdfkit';
-import db from '../config/db.js';
+import db, { BACKEND_ROOT, DB_FILE_PATH } from '../config/db.js';
 import { requireAdminAuth } from '../middleware/authMiddleware.js';
 import { requireAdminOrStaff, requireCustomerAuth } from '../middleware/rbacMiddleware.js';
 import { logAudit } from '../services/auditService.js';
@@ -467,9 +467,8 @@ router.get('/notifications/admin', requireAdminAuth, (req, res) => {
 
 router.post('/backup', requireAdminAuth, (req, res) => {
   try {
-    const rawDbPath = process.env.DB_PATH || './data/hotel.db';
-    const dbPath = path.resolve(process.cwd(), rawDbPath);
-    const backupDir = path.resolve(process.cwd(), 'data', 'backups');
+    const dbPath = DB_FILE_PATH;
+    const backupDir = path.resolve(BACKEND_ROOT, 'data', 'backups');
     if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
     // Flush WAL pages into the main SQLite file so the backup snapshot is complete and consistent
     db.exec('PRAGMA wal_checkpoint(TRUNCATE);');

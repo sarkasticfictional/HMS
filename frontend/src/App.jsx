@@ -6,6 +6,7 @@ import { CustomerAuthProvider } from './context/CustomerAuthContext';
 import { StaffAuthProvider } from './context/StaffAuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
+import RouteFavicon from './components/RouteFavicon';
 
 // Public & Customer Pages
 import HomePage from './pages/HomePage';
@@ -45,6 +46,7 @@ export default function App() {
           <StaffAuthProvider>
             <BrowserRouter>
               <ScrollToTop />
+              <RouteFavicon />
               <Routes>
                 {/* Public Customer Website */}
                 <Route path="/" element={<HomePage />} />

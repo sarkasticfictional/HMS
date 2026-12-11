@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="custBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="custCrown" x1="20" y1="11" x2="44" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#custBg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="11.5" stroke="#FDE68A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- VIP Crown -->
+  <path d="M21 21L23.5 13L29 17.5L32 11.5L35 17.5L40.5 13L43 21H21Z" fill="url(#custCrown)"/>
+  <!-- Guest head -->
+  <circle cx="32" cy="30" r="7.5" fill="#FFFFFF"/>
+  <!-- Guest shoulders -->
+  <path d="M16 51C16 43.8 22.5 39.5 32 39.5C41.5 39.5 48 43.8 48 51V52.5H16V51Z" fill="#FFFFFF"/>
+</svg>

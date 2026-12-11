@@ -1,9 +1,33 @@
+# Dependencies & builds
 node_modules/
 dist/
+build/
+coverage/
+
+# Environment secrets (auto-created from .env.example via `npm run setup`)
 .env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Runtime SQLite database, WAL files, backups & generated user mirror
 backend/data/*.db
 backend/data/*.db-shm
 backend/data/*.db-wal
 backend/data/backups/
+backend/data/registered_users.json
+
+# Runtime user uploads (preserve folder via .gitkeep)
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# OS, Editor & Office temporary/lock files
+~$*
+*.tmp
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

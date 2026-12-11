@@ -1,0 +1,25 @@
+{
+  "name": "hms-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable monorepo scripts and GitHub auto-sync for the Customizable Hotel Management System",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:sync": "node scripts/dev.mjs --sync",
+    "sync": "node scripts/auto-sync.mjs",
+    "sync:once": "node scripts/auto-sync.mjs --once",
+    "sync:dry": "node scripts/auto-sync.mjs --dry-run",
+    "hooks:install": "node scripts/install-hooks.mjs",
+    "build": "node scripts/setup.mjs --build-only",
+    "cf:build": "npm --prefix frontend run build",
+    "cf:dev": "npm --prefix worker exec -- wrangler dev --config ../wrangler.jsonc",
+    "cf:deploy": "npm --prefix frontend run build && npm --prefix worker exec -- wrangler deploy --config ../wrangler.jsonc",
+    "cf:migrate:local": "npm --prefix worker exec -- wrangler d1 migrations apply hms-hotel-db --local --config ../wrangler.jsonc",
+    "cf:migrate:remote": "npm --prefix worker exec -- wrangler d1 migrations apply hms-hotel-db --remote --config ../wrangler.jsonc"
+  }
+}

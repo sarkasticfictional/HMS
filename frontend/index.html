@@ -4,9 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Grand Horizon Hotel</title>
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="/favicons/public.svg" />
     <script>
       (function () {
         try {
+          var p = window.location.pathname || '/';
+          var customLogo = localStorage.getItem('hms_public_logo') || '';
+          var icon = '/favicons/public.svg';
+          if (p.indexOf('/admin-portal') === 0) icon = '/favicons/admin.svg';
+          else if (p.indexOf('/staff-portal') === 0) icon = '/favicons/staff.svg';
+          else if (customLogo) icon = customLogo;
+          else if (p === '/account' || p === '/login' || p === '/register' || p === '/forgot-password') icon = '/favicons/customer.svg';
+          else if (p === '/rooms' || p.indexOf('/rooms/') === 0) icon = '/favicons/rooms.svg';
+          else if (p === '/booking') icon = '/favicons/booking.svg';
+          else if (p === '/payment') icon = '/favicons/payment.svg';
+          var fav = document.getElementById('app-favicon');
+          if (fav) {
+            fav.setAttribute('href', icon);
+            if (icon.toLowerCase().indexOf('.svg') === -1) fav.removeAttribute('type');
+            else fav.setAttribute('type', 'image/svg+xml');
+          }
+
           var saved = localStorage.getItem('hms_theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (saved === 'dark' || (!saved && prefersDark)) {

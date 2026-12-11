@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="adminBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+    <linearGradient id="adminGold" x1="20" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#adminBg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="11.5" stroke="#FCA5A5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Security Shield -->
+  <path d="M32 12L49 18.5V31.5C49 42.2 41.7 49.6 32 53C22.3 49.6 15 42.2 15 31.5V18.5L32 12Z" fill="#FFFFFF"/>
+  <!-- Inner shield accent -->
+  <path d="M32 16.5L44.5 21.3V31.2C44.5 39.2 39.1 44.8 32 47.6C24.9 44.8 19.5 39.2 19.5 31.2V21.3L32 16.5Z" fill="#7F1D1D"/>
+  <!-- Admin keyhole / control emblem -->
+  <circle cx="32" cy="29.5" r="5" fill="url(#adminGold)"/>
+  <path d="M29.5 33.5H34.5L36 42H28L29.5 33.5Z" fill="url(#adminGold)"/>
+</svg>

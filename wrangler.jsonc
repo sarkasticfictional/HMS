@@ -1,0 +1,46 @@
+{
+  "$schema": "./worker/node_modules/wrangler/config-schema.json",
+  "name": "hms-hotel-management",
+  "main": "./worker/src/index.js",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/uploads/*"]
+  },
+  "vars": {
+    "KHALTI_BASE_URL": "https://a.khalti.com/api/v2",
+    "ESEWA_PRODUCT_CODE": "EPAYTEST",
+    "ESEWA_FORM_URL": "https://rc-epay.esewa.com.np/api/epay/main/v2/form",
+    "ESEWA_STATUS_URL": "https://rc.esewa.com.np/api/epay/transaction/status/"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hms-hotel-db",
+      "database_id": "13a6469d-ff1d-476f-be56-e6f7132eb8b7",
+      "migrations_dir": "./worker/migrations"
+    }
+  ],
+  // Optional: once R2 is enabled in Cloudflare Dashboard, create bucket `hms-uploads`
+  // and uncomment the block below to store uploaded images in R2 instead of D1.
+  // "r2_buckets": [
+  //   {
+  //     "binding": "UPLOADS",
+  //     "bucket_name": "hms-uploads"
+  //   }
+  // ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

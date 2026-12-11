@@ -2,7 +2,7 @@ import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { checkDatabaseConnection } from './config/db.js';
+import { BACKEND_ROOT, checkDatabaseConnection } from './config/db.js';
 import { initDatabase } from './config/initDb.js';
 import { syncRegisteredUsersFile } from './services/userFileStore.js';
 import healthRoutes from './routes/healthRoutes.js';
@@ -18,7 +18,7 @@ import loyaltyRoutes from './routes/loyaltyRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import operationsRoutes from './routes/operationsRoutes.js';
 
-dotenv.config();
+dotenv.config({ path: path.join(BACKEND_ROOT, '.env') });
 
 // Initialize database schema, default seed data, and additive upgrade migrations
 initDatabase();
@@ -42,7 +42,7 @@ app.use(
   })
 );
 app.use(express.json({ limit: '2mb' }));
-app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+app.use('/uploads', express.static(path.resolve(BACKEND_ROOT, 'uploads')));
 
 // API Routes (Existing + Upgraded HMS Modules)
 app.use('/api', healthRoutes);

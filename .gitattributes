@@ -1,0 +1,20 @@
+# Normalize line endings across Windows, macOS, and Linux
+* text=auto eol=lf
+
+# Shell scripts and Git hooks must always use LF
+*.sh text eol=lf
+
+# Windows batch scripts use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Mark binary assets explicitly
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.db binary

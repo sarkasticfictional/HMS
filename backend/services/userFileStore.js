@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import db from '../config/db.js';
+import db, { BACKEND_ROOT } from '../config/db.js';
 
-export const REGISTERED_USERS_FILE = path.resolve(process.cwd(), 'data', 'registered_users.json');
+export const REGISTERED_USERS_FILE = path.resolve(BACKEND_ROOT, 'data', 'registered_users.json');
 
 export function syncRegisteredUsersFile() {
   try {
