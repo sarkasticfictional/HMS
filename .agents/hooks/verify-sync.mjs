@@ -73,8 +73,8 @@ try {
     JSON.stringify({
       decision: 'continue',
       reason:
-        `Grand Horizon Hotel automatic GitHub sync: you edited ${pendingFiles.length} repository file(s) during this task that are not yet committed and pushed (${pendingFiles.join(', ')}). ` +
-        `Review them, confirm no sensitive data is included, run \`node scripts/agy-git-sync.mjs --message "<summary>" --files ${pendingFiles.join(' ')}\`, and report the commit ID and push status.`,
+        `Grand Horizon Hotel automatic live deployment check: you edited ${pendingFiles.length} repository file(s) during this task that are not yet synced and deployed (${pendingFiles.join(', ')}). ` +
+        `Run \`node scripts/agy-deploy-live.mjs --message "<summary>" --files ${pendingFiles.join(' ')}\` to validate, build, commit, push to GitHub, deploy to https://grand-horizon-hotel.pages.dev, and report the live verification status.`,
     }) + '\n'
   );
   process.exit(0);

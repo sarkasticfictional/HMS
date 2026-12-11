@@ -8,7 +8,8 @@ health.get('/health', async (c) => {
     const dbConnected = row?.ok === 1;
     return c.json({
       status: 'ok',
-      message: 'Hotel Management System API is running on Cloudflare Workers',
+      platform: 'cloudflare-pages',
+      message: 'Hotel Management System API is running on Cloudflare Pages',
       database: dbConnected ? 'connected' : 'disconnected',
       storage: c.env.UPLOADS ? 'r2' : 'd1',
       timestamp: new Date().toISOString(),
