@@ -1,0 +1,24 @@
+{
+  "grand-horizon-github-sync": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/track-edits.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/verify-sync.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}
