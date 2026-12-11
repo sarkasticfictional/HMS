@@ -61,7 +61,7 @@ export default function Navbar() {
               Sign In
             </Link>
           )}
-          <Link to="/booking" className="btn-primary px-4 py-2 rounded-lg text-sm font-medium">
+          <Link to="/rooms" className="btn-primary px-4 py-2 rounded-lg text-sm font-medium">
             Book Now
           </Link>
         </div>
@@ -97,7 +97,7 @@ export default function Navbar() {
           ))}
           <div className="pt-2 border-t border-stone-100 flex flex-col gap-2">
             <Link
-              to="/booking"
+              to="/rooms"
               onClick={() => setOpen(false)}
               className="btn-primary text-center px-4 py-2.5 rounded-lg text-sm font-medium"
             >
